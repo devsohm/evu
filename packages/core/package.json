@@ -1,0 +1,46 @@
+{
+	"name": "@evu/core",
+	"version": "0.1.0-rc.2",
+	"private": true,
+	"type": "module",
+	"license": "MIT",
+	"description": "Shared contexts, strict JSON helpers, and bounded output utilities.",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"source": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./context": {
+			"source": "./src/context/index.ts",
+			"types": "./dist/context/index.d.ts",
+			"import": "./dist/context/index.js"
+		},
+		"./json": {
+			"source": "./src/json.ts",
+			"types": "./dist/json.d.ts",
+			"import": "./dist/json.js"
+		},
+		"./output": {
+			"source": "./src/output.ts",
+			"types": "./dist/output.d.ts",
+			"import": "./dist/output.js"
+		}
+	},
+	"files": [
+		"dist",
+		"docs",
+		"README.md"
+	],
+	"scripts": {
+		"build": "tsc -p tsconfig.json"
+	},
+	"dependencies": {
+		"@evu/telemetry": "0.1.0-rc.2"
+	},
+	"engines": {
+		"node": ">=22.19.0"
+	}
+}

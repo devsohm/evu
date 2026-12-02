@@ -1,0 +1,114 @@
+{
+	"name": "@evu/ai",
+	"version": "0.1.0-rc.2",
+	"type": "module",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"sideEffects": [
+		"./dist/compat.js",
+		"./dist/images.js",
+		"./dist/providers/images/register-builtins.js"
+	],
+	"scripts": {
+		"build": "node catalog/check.ts && tsc -p tsconfig.json && node scripts/copy-model-data.mjs",
+		"check:model-data": "node catalog/check.ts",
+		"generate:models": "node catalog/generate.ts",
+		"generate:catalog": "node catalog/write-types.ts"
+	},
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./models": {
+			"types": "./dist/model-registry.d.ts",
+			"import": "./dist/model-registry.js"
+		},
+		"./session-resources": {
+			"types": "./dist/session-resources.d.ts",
+			"import": "./dist/session-resources.js"
+		},
+		"./compat": {
+			"types": "./dist/compat.d.ts",
+			"import": "./dist/compat.js"
+		},
+		"./providers/*": {
+			"types": "./dist/providers/*.d.ts",
+			"import": "./dist/providers/*.js"
+		},
+		"./api/*": {
+			"types": "./dist/api/*.d.ts",
+			"import": "./dist/api/*.js"
+		},
+		"./utils/*": {
+			"types": "./dist/utils/*.d.ts",
+			"import": "./dist/utils/*.js"
+		},
+		"./oauth": {
+			"types": "./dist/oauth.d.ts",
+			"import": "./dist/oauth.js"
+		},
+		"./bedrock-provider": {
+			"types": "./dist/bedrock-provider.d.ts",
+			"import": "./dist/bedrock-provider.js"
+		},
+		"./lazy-bedrock-provider": {
+			"types": "./dist/lazy-bedrock-provider.d.ts",
+			"import": "./dist/lazy-bedrock-provider.js"
+		},
+		"./lazy-oauth": {
+			"types": "./dist/lazy-oauth.d.ts",
+			"import": "./dist/lazy-oauth.js"
+		},
+		"./api/anthropic/client": null,
+		"./api/anthropic/request": null,
+		"./api/anthropic/sse": null,
+		"./api/anthropic/threads": null,
+		"./api/bedrock/client": null,
+		"./api/bedrock/request": null,
+		"./api/bedrock/stream": null,
+		"./api/google/request": null,
+		"./api/google/stream": null,
+		"./api/mistral/http": null,
+		"./api/mistral/request": null,
+		"./api/mistral/stream": null,
+		"./api/openai/codex-protocol": null,
+		"./api/openai/codex-websocket": null,
+		"./api/openai/completions-compat": null,
+		"./api/openai/completions-messages": null,
+		"./api/openai/completions-request": null,
+		"./api/shared/options": null,
+		"./api/openai/responses-request": null,
+		"./providers/builtin": null,
+		"./utils/typebox-helpers": null
+	},
+	"files": [
+		"dist",
+		"docs",
+		"README.md"
+	],
+	"engines": {
+		"node": ">=22.19.0"
+	},
+	"bin": {
+		"evu-ai": "dist/cli.js"
+	},
+	"dependencies": {
+		"@anthropic-ai/sdk": "1.14.0",
+		"@aws-sdk/client-bedrock-runtime": "3.1178.0",
+		"@aws-sdk/credential-provider-http": "3.972.88",
+		"@aws-sdk/credential-provider-node": "3.972.99",
+		"@evu/telemetry": "0.1.0-rc.2",
+		"@google/genai": "3.6.1",
+		"@smithy/node-http-handler": "4.14.2",
+		"@smithy/types": "4.20.0",
+		"http-proxy-agent": "9.1.0",
+		"https-proxy-agent": "9.1.0",
+		"openai": "7.65.0",
+		"partial-json": "0.1.7",
+		"typebox": "1.4.7"
+	},
+	"private": true,
+	"description": "Model providers, streaming, authentication, images, and classifiers.",
+	"license": "MIT"
+}

@@ -1,0 +1,55 @@
+{
+	"name": "@evu/agent",
+	"version": "0.1.0-rc.2",
+	"private": true,
+	"type": "module",
+	"license": "MIT",
+	"description": "Engine-agnostic Evu agent runtime, prompt builder, compaction, submission lifecycle, views, extensions, and declarative presets.",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"source": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js",
+			"default": "./dist/index.js"
+		},
+		"./codemode": {
+			"source": "./src/integrations/codemode.ts",
+			"types": "./dist/integrations/codemode.d.ts",
+			"import": "./dist/integrations/codemode.js",
+			"default": "./dist/integrations/codemode.js"
+		},
+		"./workflow": {
+			"source": "./src/integrations/workflow.ts",
+			"types": "./dist/integrations/workflow.d.ts",
+			"import": "./dist/integrations/workflow.js",
+			"default": "./dist/integrations/workflow.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"files": [
+		"dist",
+		"docs",
+		"README.md"
+	],
+	"scripts": {
+		"build": "tsc -p tsconfig.json"
+	},
+	"dependencies": {
+		"@evu/ai": "0.1.0-rc.2",
+		"@evu/core": "0.1.0-rc.2",
+		"@evu/engine": "0.1.0-rc.2",
+		"@evu/env": "0.1.0-rc.2",
+		"@evu/telemetry": "0.1.0-rc.2",
+		"typebox": "1.4.7"
+	},
+	"optionalDependencies": {
+		"@evu/codemode": "0.1.0-rc.2",
+		"@evu/images": "0.1.0-rc.2"
+	},
+	"engines": {
+		"node": ">=22.19.0"
+	}
+}

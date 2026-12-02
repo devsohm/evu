@@ -1,0 +1,57 @@
+{
+	"name": "evu-toolkit",
+	"private": true,
+	"type": "module",
+	"workspaces": [
+		"packages/telemetry",
+		"packages/core",
+		"packages/env",
+		"packages/engine",
+		"packages/ai",
+		"packages/images",
+		"packages/codemode",
+		"packages/agent",
+		"packages/tools"
+	],
+	"scripts": {
+		"build": "node scripts/build.mjs",
+		"check": "tsc -p tsconfig.json && node scripts/check-packages.mjs",
+		"format": "biome format --write .",
+		"format:check": "biome format .",
+		"test": "vitest run",
+		"test:tooling": "node --test test/coverage-map.test.mjs test/coverage-platforms.test.mjs test/coverage-processes.test.mjs test/coverage-full.test.mjs test/build.test.mjs test/packages.test.mjs",
+		"pack": "node scripts/pack.mjs",
+		"verify:packages": "node scripts/verify-packages.mjs",
+		"test:workers": "node test/workers/run.mjs && node test/workers/codemode-example.mjs",
+		"test:examples": "node examples/01-basic-agent.mjs && node examples/02-durable-sqlite-and-docs.mjs && node examples/03-coding-agent-remote-env.mjs && node examples/04-workflows-and-fsm.mjs && node examples/05-custom-engine.mjs",
+		"test:coverage": "vitest run --coverage --reporter=default --reporter=json --outputFile=coverage/test-results.json && node scripts/coverage-summary.mjs && node scripts/test-coverage.mjs",
+		"test:coverage:full": "npm run test:coverage && node scripts/coverage-full.mjs",
+		"coverage:gaps": "node scripts/coverage-summary.mjs --gaps",
+		"coverage:capture": "node scripts/coverage-platforms.mjs capture",
+		"coverage:merge": "node scripts/coverage-platforms.mjs merge",
+		"verify": "node scripts/verify.mjs",
+		"check:packages": "node scripts/check-packages.mjs"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.9",
+		"@smithy/core": "3.41.1",
+		"@types/node": "22.20.7",
+		"@types/ws": "8.18.2",
+		"@vitest/coverage-istanbul": "5.1.2",
+		"@vitest/istanbul-lib-instrument": "2.1.1",
+		"@vitest/istanbul-lib-source-maps": "2.1.1",
+		"chalk": "6.0.1",
+		"esbuild": "0.28.2",
+		"fake-indexeddb": "6.2.8",
+		"istanbul-lib-coverage": "3.2.2",
+		"signal-exit": "4.1.0",
+		"typescript": "7.0.2",
+		"vitest": "5.1.2",
+		"ws": "8.23.0"
+	},
+	"version": "0.1.0-rc.2",
+	"license": "MIT",
+	"engines": {
+		"node": ">=22.19.0"
+	}
+}

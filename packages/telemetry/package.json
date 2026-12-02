@@ -1,0 +1,38 @@
+{
+	"name": "@evu/telemetry",
+	"version": "0.1.0-rc.2",
+	"scripts": {
+		"build": "tsc -p tsconfig.json"
+	},
+	"type": "module",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"source": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./render": {
+			"source": "./src/render.ts",
+			"types": "./dist/render.d.ts",
+			"import": "./dist/render.js"
+		},
+		"./conformance": {
+			"source": "./src/conformance/index.ts",
+			"types": "./dist/conformance/index.d.ts",
+			"import": "./dist/conformance/index.js"
+		}
+	},
+	"files": [
+		"dist",
+		"docs",
+		"README.md"
+	],
+	"engines": {
+		"node": ">=22.19.0"
+	},
+	"private": true,
+	"description": "Typed callback spans and local telemetry recording.",
+	"license": "MIT"
+}

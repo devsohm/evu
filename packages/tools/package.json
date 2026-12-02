@@ -1,0 +1,39 @@
+{
+	"name": "@evu/tools",
+	"version": "0.1.0-rc.2",
+	"private": true,
+	"type": "module",
+	"license": "MIT",
+	"description": "Optional core coding tools (read, write, edit, bash, powershell) with canonical path serialization for @evu/agent.",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"source": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js",
+			"default": "./dist/index.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"files": [
+		"dist",
+		"docs",
+		"README.md"
+	],
+	"scripts": {
+		"build": "tsc -p tsconfig.json"
+	},
+	"dependencies": {
+		"@evu/agent": "0.1.0-rc.2",
+		"@evu/core": "0.1.0-rc.2",
+		"@evu/env": "0.1.0-rc.2",
+		"@evu/images": "0.1.0-rc.2",
+		"diff": "9.0.0",
+		"typebox": "1.4.7"
+	},
+	"engines": {
+		"node": ">=22.19.0"
+	}
+}

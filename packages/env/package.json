@@ -1,0 +1,62 @@
+{
+	"name": "@evu/env",
+	"version": "0.1.0-rc.2",
+	"private": true,
+	"type": "module",
+	"license": "MIT",
+	"description": "Portable execution environment contracts, local Node runtime, pure-TypeScript remote RPC server/client/CLI (SSH, Docker, WebSocket), and conformance suite.",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"sideEffects": false,
+	"bin": {
+		"evu-env": "./bin/evu-env.mjs"
+	},
+	"exports": {
+		".": {
+			"source": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js",
+			"default": "./dist/index.js"
+		},
+		"./node": {
+			"source": "./src/local/node.ts",
+			"types": "./dist/local/node.d.ts",
+			"import": "./dist/local/node.js",
+			"default": "./dist/local/node.js"
+		},
+		"./remote": {
+			"source": "./src/remote/client.ts",
+			"types": "./dist/remote/client.d.ts",
+			"import": "./dist/remote/client.js",
+			"default": "./dist/remote/client.js"
+		},
+		"./server": {
+			"source": "./src/remote/server-entry.ts",
+			"types": "./dist/remote/server-entry.d.ts",
+			"import": "./dist/remote/server-entry.js",
+			"default": "./dist/remote/server-entry.js"
+		},
+		"./conformance": {
+			"source": "./src/conformance/index.ts",
+			"types": "./dist/conformance/index.d.ts",
+			"import": "./dist/conformance/index.js",
+			"default": "./dist/conformance/index.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"files": [
+		"bin",
+		"dist",
+		"docs",
+		"README.md"
+	],
+	"scripts": {
+		"build": "tsc -p tsconfig.json"
+	},
+	"dependencies": {
+		"@evu/core": "0.1.0-rc.2"
+	},
+	"engines": {
+		"node": ">=22.19.0"
+	}
+}

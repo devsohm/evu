@@ -1,0 +1,90 @@
+{
+	"name": "@evu/engine",
+	"version": "0.1.0-rc.2",
+	"private": true,
+	"type": "module",
+	"license": "MIT",
+	"description": "Pluggable durable execution engine contracts, runner, middleware, outbox, conformance suite, and subpath stores (Memory, SQLite, PostgreSQL, JSONL, IndexedDB).",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"source": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js",
+			"default": "./dist/index.js"
+		},
+		"./conformance": {
+			"source": "./src/conformance/index.ts",
+			"types": "./dist/conformance/index.d.ts",
+			"import": "./dist/conformance/index.js",
+			"default": "./dist/conformance/index.js"
+		},
+		"./sqlite": {
+			"source": "./src/stores/sqlite/index.ts",
+			"types": "./dist/stores/sqlite/index.d.ts",
+			"import": "./dist/stores/sqlite/index.js",
+			"default": "./dist/stores/sqlite/index.js"
+		},
+		"./sqlite/node": {
+			"source": "./src/stores/sqlite/node.ts",
+			"types": "./dist/stores/sqlite/node.d.ts",
+			"import": "./dist/stores/sqlite/node.js",
+			"default": "./dist/stores/sqlite/node.js"
+		},
+		"./sqlite/cloudflare": {
+			"source": "./src/stores/sqlite/cloudflare.ts",
+			"types": "./dist/stores/sqlite/cloudflare.d.ts",
+			"import": "./dist/stores/sqlite/cloudflare.js",
+			"default": "./dist/stores/sqlite/cloudflare.js"
+		},
+		"./postgres": {
+			"source": "./src/stores/postgres/store.ts",
+			"types": "./dist/stores/postgres/store.d.ts",
+			"import": "./dist/stores/postgres/store.js",
+			"default": "./dist/stores/postgres/store.js"
+		},
+		"./jsonl": {
+			"source": "./src/stores/jsonl/index.ts",
+			"types": "./dist/stores/jsonl/index.d.ts",
+			"import": "./dist/stores/jsonl/index.js",
+			"default": "./dist/stores/jsonl/index.js"
+		},
+		"./jsonl/node": {
+			"source": "./src/stores/jsonl/node.ts",
+			"types": "./dist/stores/jsonl/node.d.ts",
+			"import": "./dist/stores/jsonl/node.js",
+			"default": "./dist/stores/jsonl/node.js"
+		},
+		"./indexeddb": {
+			"source": "./src/stores/indexeddb.ts",
+			"types": "./dist/stores/indexeddb.d.ts",
+			"import": "./dist/stores/indexeddb.js",
+			"default": "./dist/stores/indexeddb.js"
+		},
+		"./docs": {
+			"source": "./src/docs.ts",
+			"types": "./dist/docs.d.ts",
+			"import": "./dist/docs.js",
+			"default": "./dist/docs.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"files": [
+		"dist",
+		"docs",
+		"README.md"
+	],
+	"scripts": {
+		"build": "tsc -p tsconfig.json"
+	},
+	"dependencies": {
+		"@evu/core": "0.1.0-rc.2",
+		"@evu/env": "0.1.0-rc.2",
+		"@evu/telemetry": "0.1.0-rc.2"
+	},
+	"engines": {
+		"node": ">=22.19.0"
+	}
+}

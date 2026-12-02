@@ -1,0 +1,53 @@
+{
+	"name": "@evu/images",
+	"version": "0.1.0-rc.2",
+	"private": true,
+	"type": "module",
+	"license": "MIT",
+	"description": "Optional image validation, EXIF orientation, fitting, and Photon WebAssembly resizing adapters.",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"source": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js",
+			"default": "./dist/index.js"
+		},
+		"./fit": {
+			"source": "./src/fit.ts",
+			"types": "./dist/fit.d.ts",
+			"import": "./dist/fit.js",
+			"default": "./dist/fit.js"
+		},
+		"./node": {
+			"source": "./src/node.ts",
+			"types": "./dist/node.d.ts",
+			"import": "./dist/node.js",
+			"default": "./dist/node.js"
+		},
+		"./cloudflare": {
+			"source": "./src/cloudflare.ts",
+			"types": "./dist/cloudflare.d.ts",
+			"import": "./dist/cloudflare.js",
+			"default": "./dist/cloudflare.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"files": [
+		"dist",
+		"docs",
+		"README.md"
+	],
+	"scripts": {
+		"build": "tsc -p tsconfig.json"
+	},
+	"dependencies": {
+		"@evu/ai": "0.1.0-rc.2",
+		"@silvia-odwyer/photon": "0.3.3"
+	},
+	"engines": {
+		"node": ">=22.19.0"
+	}
+}

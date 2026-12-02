@@ -1,0 +1,117 @@
+name: Verify packages
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: verify (${{ matrix.runner }}, Node ${{ matrix.node }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            node: "26.10.0"
+            target: linux-x64
+            primary: true
+          - runner: ubuntu-24.04-arm
+            node: "26.10.0"
+            target: linux-arm64
+            primary: false
+          - runner: macos-15
+            node: "26.10.0"
+            target: darwin-arm64
+            primary: false
+          - runner: windows-2025
+            node: "26.10.0"
+            target: windows-x64
+            primary: false
+          - runner: ubuntu-24.04
+            node: "22.19.0"
+            target: linux-x64-node22
+            primary: false
+          - runner: ubuntu-24.04
+            node: "24.20.0"
+            target: linux-x64-node24
+            primary: false
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run build
+      - run: npm run check
+      - name: Run tooling tests
+        if: matrix.primary
+        run: npm run test:tooling
+      - name: Run full coverage verification
+        if: matrix.primary
+        run: npm run test:coverage:full
+      - name: Run test suite
+        if: ${{ !matrix.primary }}
+        run: npm test
+      - name: Verify Cloudflare Workers runtime
+        if: matrix.primary
+        run: |
+          npm ci --prefix test/workers --ignore-scripts
+          npm run test:workers
+      - run: npm run pack -- release/package
+      - run: npm run verify:packages -- release/package
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: matrix.primary && always()
+        with:
+          name: test-coverage-${{ matrix.target }}
+          path: coverage
+          if-no-files-found: ignore
+      - name: Create release archive
+        if: matrix.primary
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          tar -C release/package -czf "release/evu-toolkit-$version.tar.gz" .
+          cd release
+          sha256sum "evu-toolkit-$version.tar.gz" > SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: matrix.primary
+        with:
+          name: evu-toolkit
+          path: |
+            release/*.tar.gz
+            release/SHA256SUMS
+          if-no-files-found: error
+
+  draft:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: evu-toolkit
+          path: release
+      - name: Create a draft GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
+          gh release create "$GITHUB_REF_NAME" release/*.tar.gz release/SHA256SUMS --draft --generate-notes
